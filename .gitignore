@@ -31,3 +31,13 @@ reasonix.toml
 # Screenshots (root level only)
 /*.png
 /*.jpg
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM

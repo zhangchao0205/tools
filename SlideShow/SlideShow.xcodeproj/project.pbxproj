@@ -7,8 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1BF23882EECDA8DADD14A999 /* SlideShowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F613A1A1568A7CF8D979E155 /* SlideShowApp.swift */;
-				DCB9789B743FD1F453202AC6 /* Assets.xcassets */; };
+		1BF23882EECDA8DADD14A999 /* SlideShowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F613A1A1568A7CF8D979E155 /* SlideShowApp.swift */; };
 		04A7814E4EEC70DE7D6C41B1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DCB9789B743FD1F453202AC6 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -16,7 +15,8 @@
 		80299006DE825F7A6BB18974 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8B1078F628A3405AB693137A /* SlideShow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SlideShow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F613A1A1568A7CF8D979E155 /* SlideShowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlideShowApp.swift; sourceTree = "<group>"; };
-		DCB9789B743FD1F453202AC6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; sourceTree = "<group>"; };
+		DCB9789B743FD1F453202AC6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5C1F0A2E8B7D4C6A91E3F5B0 /* SlideShow.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SlideShow.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -25,6 +25,8 @@
 			children = (
 				F613A1A1568A7CF8D979E155 /* SlideShowApp.swift */,
 				80299006DE825F7A6BB18974 /* Info.plist */,
+				DCB9789B743FD1F453202AC6 /* Assets.xcassets */,
+				5C1F0A2E8B7D4C6A91E3F5B0 /* SlideShow.entitlements */,
 			);
 			path = SlideShow;
 			sourceTree = "<group>";
@@ -53,6 +55,7 @@
 			buildConfigurationList = EEF0B44039EDB639024F3C9B /* Build configuration list for PBXNativeTarget "SlideShow" */;
 			buildPhases = (
 				0F78FE532035D122ED352DBA /* Sources */,
+				4BC6CB819B59402BD88A7C7F /* Resources */,
 			);
 			buildRules = (
 			);
@@ -101,7 +104,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				04A7814E4EEC70DE7D6C41B1 /* Assets.xcassets in Resources */,
 				1BF23882EECDA8DADD14A999 /* SlideShowApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -123,13 +125,14 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = SR233ZD483;
 				ENABLE_PREVIEWS = YES;
-				INFOPLIST_FILE = SlideShow/Info.plist; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0; MACOSX_DEPLOYMENT_TARGET = 14.0;
+				INFOPLIST_FILE = SlideShow/Info.plist;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.wp-maker-tools.slideshow2";
 				PRODUCT_NAME = SlideShow;
@@ -148,13 +151,14 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = SR233ZD483;
 				ENABLE_PREVIEWS = YES;
-				INFOPLIST_FILE = SlideShow/Info.plist; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0; MACOSX_DEPLOYMENT_TARGET = 14.0;
+				INFOPLIST_FILE = SlideShow/Info.plist;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.wp-maker-tools.slideshow2";
 				PRODUCT_NAME = SlideShow;
