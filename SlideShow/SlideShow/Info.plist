@@ -24,7 +24,23 @@
 	<true/>
 	<key>UILaunchScreen</key>
 	<dict/>
+	<!-- iPad 要求「支持全部方向」或声明全屏，否则构建时报警告 -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>用于选择照片和视频制作幻灯片</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>用于把修正了拍摄日期的照片保存回相册</string>
 </dict>
 </plist>
