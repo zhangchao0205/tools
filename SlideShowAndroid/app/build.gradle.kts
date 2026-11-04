@@ -51,5 +51,11 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.5.0")
     implementation("io.coil-kt:coil-video:2.5.0")
 
+    // 读写图片 EXIF（补拍摄时间用）
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
+
+    // 顶栏/底栏图标（返回、删除、分享、设置、播放…）
+    implementation("androidx.compose.material:material-icons-core")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
