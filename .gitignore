@@ -37,7 +37,12 @@ xcuserdata/
 *.xcuserstate
 DerivedData/
 build/
+# SlideShow 用 -derivedDataPath ./.builddd 生成的本地编译产物（111MB）
+.builddd/
 *.hmap
 *.ipa
 *.dSYM.zip
 *.dSYM
+
+# WorkBuddy 本地会话记忆
+.workbuddy/
