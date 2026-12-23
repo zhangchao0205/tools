@@ -643,11 +643,16 @@ struct AlbumCell: View {
 // MARK: - 相簿详情：照片网格
 
 /// 给播放器的全屏呈现提供一个带数据的触发值。
-/// 直接把要播的列表打包进来，避免依赖 `fullScreenCover` 闭包捕获 `@State` 的时序
+/// 直接把要播的列表和播放参数都打包进来，避免依赖 `fullScreenCover` 闭包捕获 `@State` 的时序
 /// —— 之前用 `isPresented:` + 闭包里读 `playItems`，拿到的是创建时的空数组，播放就黑屏了。
+/// 播放参数（时长 / 顺序 / 循环）同理：只在闭包里读 `@State` 会拿到旧值，
+/// 表现成「已经选了随机，首次播放却还是按顺序」，所以一起在这里快照。
 struct PlaybackTarget: Identifiable {
     let id = UUID()
     let items: [MediaItem]
+    let duration: Double
+    let playMode: Int
+    let loopMode: Int
 }
 
 /// 收集可见缩略图的位置。LazyVGrid 只渲染屏幕内的格子，
@@ -901,12 +906,13 @@ struct AlbumContent: View {
             )
         }
         // 幻灯片用全屏覆盖显示：它不在导航栈里，导航栏自然不会出现。
-        // 用 `item:` 而不是 `isPresented:` —— 播放列表跟着 item 一起传进去，
-        // 不依赖闭包捕获 @State 的时序（那样会拿到创建时的空数组，导致黑屏）。
+        // 用 `item:` 而不是 `isPresented:` —— 播放列表和播放参数都跟着 item 一起传进去，
+        // 不依赖闭包捕获 @State 的时序（那样会拿到旧值：空数组导致黑屏，或 playMode
+        // 还是默认的「顺序」导致选了随机却按顺序播）。
         .fullScreenCover(item: $playback) { target in
             SlideShowPlayer(
                 items: target.items,
-                duration: duration, playMode: playMode, loopMode: loopMode,
+                duration: target.duration, playMode: target.playMode, loopMode: target.loopMode,
                 onExit: { playback = nil }
             )
         }
@@ -1606,7 +1612,14 @@ struct AlbumContent: View {
     func startPlaying() {
         let selected = mediaItems.filter { selection.selectedItems.contains($0.id) }
         guard !selected.isEmpty else { return }
-        playback = PlaybackTarget(items: selected)
+        // 播放参数跟列表一起快照：fullScreenCover 的内容闭包可能拿到旧的 @State，
+        // 只靠闭包读 playMode 会出现「选了随机、首次却按顺序播」。
+        playback = PlaybackTarget(
+            items: selected,
+            duration: duration,
+            playMode: playMode,
+            loopMode: loopMode
+        )
     }
 
     /// 查看器收起后的收尾：只有在里面真的删过图才重载网格。
